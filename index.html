@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Shan! ✨</title>
+    
+    <!-- Google Fonts: Elegant serif for headers and clean sans-serif for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Sacramento&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-bg-start: #fff5f5;
+            --color-bg-mid: #ffe3e3;
+            --color-bg-end: #ffd1d1;
+            --color-primary: #ff6b6b;
+            --color-primary-hover: #ff5252;
+            --color-secondary: #ff8e8e;
+            --color-accent: #fbc2eb;
+            --color-text-dark: #4a3737;
+            --color-text-muted: #8a6f6f;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --font-romantic: 'Sacramento', cursive;
+            --transition-smooth: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-dark);
+            background: linear-gradient(180deg, var(--color-bg-start) 0%, var(--color-bg-mid) 25%, var(--color-bg-end) 50%, var(--color-bg-mid) 75%, var(--color-bg-start) 100%);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- CUSTOM SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg-start);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-secondary);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-primary);
+        }
+
+        /* --- BACKGROUND MUSIC & CONTROLS --- */
+        .audio-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.1);
+            transition: var(--transition-smooth);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+
+        .audio-control:hover {
+            transform: translateY(-2px);
+            background: #fff;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.15);
+        }
+
+        .audio-icon-animation {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            width: 15px;
+            height: 15px;
+        }
+
+        .audio-bar {
+            width: 3px;
+            height: 100%;
+            background-color: var(--color-primary);
+            border-radius: 3px;
+            transform-origin: bottom;
+            animation: bounce 1s ease-in-out infinite alternate;
+            animation-play-state: paused;
+        }
+
+        .audio-bar:nth-child(2) { animation-delay: 0.15s; }
+        .audio-bar:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes bounce {
+            0% { transform: scaleY(0.3); }
+            100% { transform: scaleY(1); }
+        }
+
+        /* --- INTRO SCREEN: HERO EXPERIENCE --- */
+        .intro-screen {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+            background: radial-gradient(circle, #fff9f9 0%, var(--color-bg-mid) 100%);
+        }
+
+        .intro-balloons-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .intro-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(255, 107, 107, 0.1);
+            z-index: 10;
+            max-width: 600px;
+            width: 100%;
+            animation: floatUpIntro 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+            transform-origin: center;
+        }
+
+        @keyframes floatUpIntro {
+            0% { opacity: 0; transform: translateY(50px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .intro-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #d63031 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .intro-subtitle {
+            font-family: var(--font-romantic);
+            font-size: 3rem;
+            color: var(--color-secondary);
+            margin-bottom: 25px;
+        }
+
+        .intro-instructions {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Pop me Balloon! styling */
+        .interactive-balloon {
+            position: absolute;
+            width: 65px;
+            height: 80px;
+            background-color: var(--color-primary);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.15), 5px 10px 20px rgba(255, 107, 107, 0.2);
+            animation: balloonWobble 4s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            pointer-events: auto !important;
+        }
+
+        .interactive-balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 8px solid var(--color-primary);
+        }
+
+        .interactive-balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            width: 2px;
+            height: 30px;
+            background-color: rgba(0,0,0,0.15);
+        }
+
+        @keyframes balloonWobble {
+            0%, 100% { transform: translateY(0) rotate(3deg); }
+            50% { transform: translateY(-15px) rotate(-3deg); }
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary) 100%);
+        }
+
+        /* --- TIMELINE EXPERIENCE SECTION --- */
+        .story-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        /* The beautiful connecting vertical line */
+        .story-timeline::before {
+            content: '';
+            position: absolute;
+            top: 120px;
+            bottom: 120px;
+            left: 50%;
+            width: 3px;
+            background: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-accent) 50%, var(--color-secondary) 100%);
+            transform: translateX(-50%);
+            border-radius: 10px;
+            opacity: 0.6;
+        }
+
+        /* Individual Story Block */
+        .story-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 120px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: var(--transition-smooth);
+        }
+
+        .story-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Alternating direction logic */
+        .story-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* Timeline Node/Dot decoration */
+        .story-node {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            background: #fff;
+            border: 4px solid var(--color-primary);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .story-node::after {
+            content: '💖';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Photo Frame Container */
+        .story-media {
+            width: 45%;
+            position: relative;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 16px 16px 45px 16px;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(74, 55, 55, 0.1);
+            transform: rotate(-2deg);
+            transition: var(--transition-smooth);
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+
+        .story-item:nth-child(even) .photo-frame {
+            transform: rotate(2deg);
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) translateY(-8px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(74, 55, 55, 0.15);
+            z-index: 10;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 4px;
+            background-color: #f7eded;
+            display: block;
+        }
+
+        /* Caption Text inside frame */
+        .photo-caption {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-family: var(--font-romantic);
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            line-height: 1;
+        }
+
+        /* Text Content container */
+        .story-content {
+            width: 45%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .story-date {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .story-title-text {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .story-message {
+            font-size: 1.05rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        /* Decorative Sparkle behind messages */
+        .sparkle-decorator {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.15;
+            transition: transform 1.5s ease-out;
+        }
+
+        .story-item:hover .sparkle-decorator {
+            transform: rotate(45deg) scale(1.2);
+        }
+
+        /* --- MEMORY ROAD BLOCK (INTERSTITIAL QUOTE) --- */
+        .interstitial-quote {
+            text-align: center;
+            padding: 100px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            color: var(--color-secondary);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .quote-text {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-style: italic;
+            color: var(--color-text-dark);
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .quote-author {
+            font-family: var(--font-romantic);
+            font-size: 2.5rem;
+            color: var(--color-primary);
+        }
+
+        /* --- THE FINAL SURPRISE: INTERACTIVE LETTER & WISH CARD --- */
+        .final-surprise-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px;
+            position: relative;
+            background: linear-gradient(180deg, var(--color-bg-mid) 0%, var(--color-bg-start) 100%);
+        }
+
+        .card-container {
+            width: 100%;
+            max-width: 650px;
+            perspective: 1500px;
+            margin-bottom: 60px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            min-height: 520px;
+            transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 30px;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(74, 55, 55, 0.1);
+        }
+
+        .card-front {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .card-back {
+            background: #fff;
+            transform: rotateY(180deg);
+            z-index: 1;
+            border: 1px solid var(--color-bg-mid);
+            overflow-y: auto;
+        }
+
+        .card-ribbon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+        .card-front-title {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        .open-card-badge {
+            margin-top: 30px;
+            padding: 10px 25px;
+            background: var(--color-bg-start);
+            color: var(--color-primary);
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            border: 1px solid var(--color-primary);
+        }
+
+        /* Letter Styling */
+        .letter-header { margin-bottom: 25px; border-bottom: 1px solid var(--color-bg-start); padding-bottom: 15px; }
+        .letter-title { font-family: var(--font-romantic); font-size: 2.5rem; color: var(--color-primary); }
+        .letter-date-stamp { font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase; }
+        .letter-body { font-size: 1.05rem; line-height: 1.8; color: var(--color-text-dark); margin-bottom: 30px; }
+        .letter-body p { margin-bottom: 20px; }        .letter-signature { font-family: var(--font-romantic); font-size: 2.5rem; color: var(--color-primary); text-align: right; }
+
+        /* --- REFINED WISH MAKER STYLING --- */
+        .wish-maker {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.05);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .wish-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-text-dark);
+            margin-bottom: 20px;
+        }
+
+        .wish-input-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .wish-input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 15px;
+            border: 1px solid var(--color-bg-end);
+            background: rgba(255, 255, 255, 0.8);
+            font-family: var(--font-body);
+            color: var(--color-text-dark);
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .wish-input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.1);
+            background: #fff;
+        }
+
+        .send-wish-btn {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.2);
+            transition: var(--transition-smooth);
+            width: 100%;
+        }
+
+        .send-wish-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+            filter: brightness(1.05);
+        }
+
+        /* --- SOUL VERSE & PERSONAL MESSAGE SECTION --- */
+        .soul-verse-section {
+            padding: 100px 20px;
+            text-align: center;
+            background-color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .verse-container {
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+            padding: 40px;
+            border: 1px solid var(--color-bg-mid);
+            border-radius: 30px;
+            background: linear-gradient(to bottom right, #ffffff, var(--color-bg-start));
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.05);
+        }
+
+        .verse-text {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .verse-reference {
+            font-family: var(--font-body);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-primary);
+            font-size: 0.9rem;
+        }
+
+        .personal-note-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+            padding: 20px;
+        }
+
+        .personal-note-header {
+            font-family: var(--font-romantic);
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .personal-note-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--color-text-muted);
+            white-space: pre-line; /* Preserves line breaks in the message */
+        }
+
+        /* --- HEART CASCADE CANVAS --- */
+        #heart-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            background: var(--color-bg-start);
+            border-top: 1px solid rgba(255, 107, 107, 0.1);
+        }
+
+        footer p {
+            font-family: var(--font-romantic);
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: 5px;
+        }
+
+        /* --- RESPONSIVE DESIGNS --- */
+        @media (max-width: 768px) {
+            .story-timeline::before {
+                left: 20px;
+                top: 40px;
+                bottom: 40px;
+            }
+
+            .story-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+                padding-left: 45px;
+                margin-bottom: 80px;
+            }
+
+            .story-node {
+                left: 20px;
+                top: 20px;
+            }
+
+            .story-media, .story-content {
+                width: 100%;
+            }
+
+            .story-content {
+                padding: 20px 0 0 0;
+            }
+
+            .photo-frame {
+                transform: rotate(-1deg) !important;
+                padding: 12px 12px 35px 12px;
+            }
+
+            .photo-frame img {
+                height: 250px;
+            }
+
+            .photo-caption {
+                font-size: 1.4rem;
+                bottom: 8px;
+            }
+
+            .intro-title {
+                font-size: 2.5rem;
+            }
+
+            .intro-subtitle {
+                font-size: 2.2rem;
+            }
+
+            .intro-card {
+                padding: 30px 20px;
+            }
+
+            .quote-text {
+                font-size: 1.6rem;
+            }
+
+            .card-front, .card-back {
+                padding: 25px;
+            }
+
+            .card-inner {
+                min-height: 480px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Player Controls -->
+    <div class="audio-control" onclick="toggleAudio()" title="Play background song for the best experience!">
+        <span id="audio-status-text">Play Song 🎵</span>
+        <div class="audio-icon-animation" id="audio-animation">
+            <div class="audio-bar"></div>
+            <div class="audio-bar"></div>
+            <div class="audio-bar"></div>
+        </div>
+    </div>
+
+    <!-- Canvas for Floating Hearts & Sparkles -->
+    <canvas id="heart-canvas"></canvas>
+
+    <!-- 1. FULL-SCREEN HERO OPENING SCREEN -->
+    <section class="intro-screen" id="intro-screen">
+        <div class="intro-balloons-container" id="balloons-container">
+            <!-- Programmatically populated with floating balloons. Interactive "Pop Me" balloons will also float in. -->
+        </div>
+
+        <div class="intro-card">
+            <!-- Decorative SVG Icon -->
+            <svg style="width:60px; height:60px; margin-bottom:15px; fill:var(--color-primary);" viewBox="0 0 24 24">
+                <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.41,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.59,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z"/>
+            </svg>
+            <h1 class="intro-title">Happy Birthday!</h1>
+            <p class="intro-subtitle">Shan</p>
+            <p class="intro-instructions">
+                Today is all about you! Even though I can't be there with you in person today, I am celebrating you with all my heart from afar. I put together some of my absolute favorite memories of us. Pop any balloon floating in the background to continue our story, or click the button below.
+            </p>
+            <button onclick="scrollToStory()" class="start-btn">
+                Enter My Surprise Story
+                <svg style="width:20px; height:20px; fill:currentColor" viewBox="0 0 24 24">
+                    <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- 2. SCROLL TIMELINE STORY -->
+    <main id="story-section">
+        <div class="story-timeline">
+            
+            <!-- STORY BLOCK 1: FAMILY OUTING -->
+            <div class="story-item">
+                <div class="story-node"></div>
+                
+                <div class="story-media">
+                    <svg class="sparkle-decorator" style="top:-30px; left:-30px; width:80px; height:80px; fill:var(--color-accent);" viewBox="0 0 24 24">
+                        <path d="M12,2L14.76,9.24L22,12L14.76,14.76L12,22L9.24,14.76L2,12L9.24,9.24L12,2Z"/>
+                    </svg>
+                    
+                    <div class="photo-frame">
+                        <img src="38c0332e-ef9b-4aa4-a017-e9207802afd9.jpg" alt="Family outing photo" onerror="this.src='https://placehold.co/400x300/ffd3d3/e25050?text=Photo+Unavailable'">
+                        <div class="photo-caption">A beautiful day out</div>
+                    </div>
+                </div>
+                
+                <div class="story-content">
+                    <div class="story-date">Special Family Day</div>
+                    <h3 class="story-title-text">A Day with Family</h3>
+                    <p class="story-message">
+                        I remember editing this photo while you were away on your family outing. It was such a joy to work on because it captured your smile so perfectly. Even from a distance, seeing you happy makes my day brighter.
+                    </p>
+                </div>
+            </div>
+
+            <!-- STORY BLOCK 2: FIRST MINI DATE -->
+            <div class="story-item">
+                <div class="story-node"></div>
+                
+                <div class="story-media">
+                    <div class="photo-frame">
+                        <img src="f10fb523-a4ce-4ff2-adce-d55fad1f18c3.jpg" alt="Our first mini date" onerror="this.src='https://placehold.co/400x300/ffd3d3/e25050?text=Photo+Unavailable'">
+                        <div class="photo-caption">Where it all began</div>
+                    </div>
+                </div>
+                
+                <div class="story-content">
+                    <div class="story-date">Our First Date</div>
+                    <h3 class="story-title-text">The First Mini Date</h3>
+                    <p class="story-message">
+                        I still vividly remember our first mini date. Everything felt so new and exciting. It was the moment I realized just how much I loved spending time with you—the start of so many beautiful memories to come.
+                    </p>
+                </div>
+            </div>
+
+            <!-- STORY BLOCK 3: CINEMA DATE -->
+            <div class="story-item">
+                <div class="story-node"></div>
+                
+                <div class="story-media">
+                    <svg class="sparkle-decorator" style="bottom:-30px; right:-30px; width:80px; height:80px; fill:var(--color-accent);" viewBox="0 0 24 24">
+                        <path d="M12,2L14.76,9.24L22,12L14.76,14.76L12,22L9.24,14.76L2,12L9.24,9.24L12,2Z"/>
+                    </svg>
+                    
+                    <div class="photo-frame">
+                        <img src="3f27dd15-0f84-4e16-a9cd-4ba1e7c93729.jpg" alt="At the cinema" onerror="this.src='https://placehold.co/400x300/ffd3d3/e25050?text=Photo+Unavailable'">
+                        <div class="photo-caption">Our cinema adventures</div>
+                    </div>
+                </div>
+                
+                <div class="story-content">
+                    <div class="story-date">Quality Time</div>
+                    <h3 class="story-title-text">Cinema Dates</h3>
+                    <p class="story-message">
+                        Sitting next to you in the quiet of the cinema, laughing at our own silly faces before the movie starts—those are the memories I hold onto. Thank you for always being my favorite person to share a movie with.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 3. MIDWAY MEMORABLE QUOTE -->
+    <div class="interstitial-quote">
+        <div class="quote-icon">“</div>
+        <p class="quote-text">If I had a flower for every time I thought of you, I could walk through my garden forever.</p>
+        <p class="quote-author">Alfred Tennyson</p>
+    </div>
+
+    <!-- 4. FINAL SURPRISE: INTERACTIVE FLIP CARD -->
+    <section class="final-surprise-section" id="final-surprise">
+        
+        <div class="card-container">
+            <div class="card-inner" id="birthday-card" onclick="flipCard()">
+                
+                <!-- Front of Birthday Card -->
+                <div class="card-front">
+                    <svg class="card-ribbon" viewBox="0 0 24 24">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6.5C10.5,6.5 9,7.5 9,9.5C9,11.5 12,14.5 12,14.5C12,14.5 15,11.5 15,9.5C15,7.5 13.5,6.5 12,6.5Z" fill="var(--color-primary)" />
+                    </svg>
+                    <h2 class="card-front-title">You have a birthday letter, Shan! 📬</h2>
+                    <p class="card-front-desc" style="max-width: 400px; color: var(--color-text-muted);">I poured my heart out into a small envelope for you. Click this card to open it up!</p>
+                    <div class="open-card-badge">Click to Open</div>
+                </div>
+
+                <!-- Back of Birthday Card (The Actual Letter) -->
+                <div class="card-back">
+                    <div class="letter-header">
+                        <span class="letter-title">Dearest Shan,</span><br/>
+                        <span class="letter-date-stamp">May 2026</span>
+                    </div>
+                    <div class="letter-body">
+                        <p>Happy Birthday! 🎂✨</p>
+                        <p>I hope today brings you as much happiness as you bring into my life every single day. I want to thank you from the bottom of my heart for being there for me every single day, for being so incredibly understanding, and for being so patient when I’m not the best version of myself.</p>
+                        <p>You have this magical ability to make the bad days feel lighter and the good days feel like absolute magic. Thank you for the way you love, the way you laugh, for always being so thoughtful and caring, and just for being exactly who you are.</p>
+                        <p>I can’t wait to make a million more memories with you.</p>
+                    </div>
+                    <div class="letter-signature">Love, Lian ❤️</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Wish Maker Interactive Input Box -->
+        <div class="wish-maker">
+            <h4 class="wish-title">Make a Secret Birthday Wish 🌟</h4>
+            <div class="wish-input-wrapper">
+                <input type="text" id="wish-input" class="wish-input" placeholder="Type your beautiful wish here..." autocomplete="off">
+            </div>
+            <button class="send-wish-btn" onclick="sendWish(event)">Release Wish Into The Universe</button>
+        </div>
+
+    </section>
+
+    <!-- 5. SOUL VERSE & PERSONAL NOTE -->
+    <section class="soul-verse-section">
+        <div class="verse-container">
+            <div class="verse-text">
+                "Your beauty should not come from outward adornment... rather, it should be that of your inner self, the unfading beauty of a gentle and quiet spirit, which is of great worth."
+            </div>
+            <div class="verse-reference">1 Peter 3:3-4</div>
+        </div>
+        <div class="personal-note-container">
+            <h2 class="personal-note-header">A note from my heart</h2>
+            <div class="personal-note-text">
+                To the girl with the kindest soul I've ever known: thank you for being you. You make the world softer just by being in it. 
+
+                Shan, I've always thought that your name is more beautiful than any other pet name; to me, your name is the shortest poem that I know. 
+
+                Thank you for being there every day, for always being so patient with me, and for always being so incredibly thoughtful and caring. You deserve every ounce of happiness today and always.
+                
+                Mwamwa! 🐱💋
+            </div>
+            <div class="letter-signature" style="text-align: center; margin-top: 30px;">Love, Lian ❤️</div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Happy Birthday, Shan!</p>
+        <div style="font-size:0.9rem; font-family:var(--font-body); color:var(--color-text-muted); margin-top:5px;">Handcrafted with love, just for you.</div>
+    </footer>
+
+    <!-- JS: HEART CANVAS PHYSICS, BALLOON CREATOR & WEB MUSIC SYNTHESIZER -->
+    <script>
+        // --- SOUND GENERATOR (WEB AUDIO API): Plays a sweet lullaby-like tune without external files ---
+        class SoundSynth {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.noteIndex = 0;
+                this.timer = null;
+                this.melody = [
+                    {note: 261.63, duration: 0.6}, // C4
+                    {note: 329.63, duration: 0.6}, // E4
+                    {note: 392.00, duration: 0.6}, // G4
+                    {note: 523.25, duration: 1.2}, // C5
+                    {note: 392.00, duration: 0.6}, // G4
+                    {note: 329.63, duration: 0.6}, // E4
+                    {note: 293.66, duration: 0.6}, // D4
+                    {note: 349.23, duration: 0.6}, // F4
+                    {note: 440.00, duration: 0.6}, // A4
+                    {note: 587.33, duration: 1.2}, // D5
+                    {note: 440.00, duration: 0.6}, // A4
+                    {note: 349.23, duration: 0.6}, // F4
+                    {note: 329.63, duration: 0.6}, // E4
+                    {note: 392.00, duration: 0.6}, // G4
+                    {note: 493.88, duration: 0.6}, // B4
+                    {note: 659.25, duration: 1.2}, // E5
+                    {note: 493.88, duration: 0.6}, // B4
+                    {note: 392.00, duration: 0.6}, // G4
+                ];
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            play() {
+                this.init();
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+                this.isPlaying = true;
+                this.noteIndex = 0;
+                this.playNextNote();
+            }
+
+            playNextNote() {
+                if (!this.isPlaying) return;
+
+                const item = this.melody[this.noteIndex];
+                
+                // Synthesis of soft chime sound
+                const osc = this.ctx.createOscillator();
+                const gainNode = this.ctx.createGain();
+                
+                osc.type = 'sine'; // Softest waveform, sounds like a bell/musicbox
+                osc.frequency.setValueAtTime(item.note, this.ctx.currentTime);
+                
+                // Make sound fade out smoothly
+                gainNode.gain.setValueAtTime(0.12, this.ctx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + item.duration - 0.05);
+                
+                osc.connect(gainNode);
+                gainNode.connect(this.ctx.destination);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + item.duration);
+
+                this.noteIndex = (this.noteIndex + 1) % this.melody.length;
+                this.timer = setTimeout(() => this.playNextNote(), item.duration * 1000);
+            }
+
+            stop() {
+                this.isPlaying = false;
+                if (this.timer) clearTimeout(this.timer);
+            }
+
+            // Simple celebratory sound effect for popping balloons or sending wishes
+            playSparkleChime() {
+                this.init();
+                const now = this.ctx.currentTime;
+                const frequencies = [523.25, 659.25, 783.99, 1046.50]; // Arpeggio C major chord in high registers
+                
+                frequencies.forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + (i * 0.08));
+                    gain.gain.setValueAtTime(0.08, now + (i * 0.08));
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + (i * 0.08) + 0.4);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + (i * 0.08));
+                    osc.stop(now + (i * 0.08) + 0.4);
+                });
+            }
+        }
+
+        const audioSynth = new SoundSynth();
+
+        function toggleAudio() {
+            const statusText = document.getElementById('audio-status-text');
+            const bars = document.getElementById('audio-animation');
+            const allBars = document.querySelectorAll('.audio-bar');
+
+            if (!audioSynth.isPlaying) {
+                audioSynth.play();
+                statusText.innerText = "Playing 🎵";
+                allBars.forEach(bar => bar.style.animationPlayState = 'running');
+            } else {
+                audioSynth.stop();
+                statusText.innerText = "Play Song 🎵";
+                allBars.forEach(bar => bar.style.animationPlayState = 'paused');
+            }
+        }
+
+
+        // --- HEART CASCADE & SPARKLE CANVAS ENGINE ---
+        const canvas = document.getElementById('heart-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, type = 'heart') {
+                this.x = x;
+                this.y = y;
+                this.type = type; // 'heart' or 'sparkle'
+                this.size = Math.random() * 15 + 10;
+                this.speedX = Math.random() * 4 - 2;
+                this.speedY = -(Math.random() * 3 + 2);
+                this.opacity = 1;
+                this.color = `hsl(${Math.random() * 30 + 340}, 100%, ${Math.random() * 20 + 70}%)`; // Pinkish hues
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = Math.random() * 0.05 - 0.025;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.opacity -= 0.012;
+                this.rotation += this.rotationSpeed;
+                if (this.size > 0.2) this.size -= 0.05;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+
+                if (this.type === 'heart') {
+                    // Draw Vector Heart path
+                    ctx.beginPath();
+                    ctx.fillStyle = this.color;
+                    ctx.moveTo(0, -this.size / 4);
+                    ctx.bezierCurveTo(-this.size / 2, -this.size, -this.size, -this.size / 3, -this.size, 0);
+                    ctx.bezierCurveTo(-this.size, this.size / 2, -this.size / 4, this.size, 0, this.size * 1.1);
+                    ctx.bezierCurveTo(this.size / 4, this.size, this.size, this.size / 2, this.size, 0);
+                    ctx.bezierCurveTo(this.size, -this.size / 3, this.size / 2, -this.size, 0, -this.size / 4);
+                    ctx.fill();
+                } else {
+                    // Draw four-pointed golden sparkle star
+                    ctx.beginPath();
+                    ctx.fillStyle = '#fff0a3';
+                    ctx.moveTo(0, -this.size);
+                    ctx.quadraticCurveTo(0, 0, this.size, 0);
+                    ctx.quadraticCurveTo(0, 0, 0, this.size);
+                    ctx.quadraticCurveTo(0, 0, -this.size, 0);
+                    ctx.quadraticCurveTo(0, 0, 0, -this.size);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        function createExplosion(x, y, count = 15) {
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(x, y, Math.random() > 0.35 ? 'heart' : 'sparkle'));
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].opacity <= 0 || particles[i].size <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+
+        // --- FLOATING BACKGROUND BALLOONS SYSTEM ---
+        const balloonColors = ['#ff6b6b', '#ff8e8e', '#fbc2eb', '#ffa0a0', '#ffe3e3', '#ffd1d1'];
+        const container = document.getElementById('balloons-container');
+
+        function createAmbientBalloon() {
+            const balloon = document.createElement('div');
+            const sizeWidth = Math.random() * 40 + 40;
+            const sizeHeight = sizeWidth * 1.25;
+            const randomColor = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            const isInteractive = Math.random() > 0.65; // High probability of interactive balloons
+
+            balloon.style.position = 'absolute';
+            balloon.style.width = `${sizeWidth}px`;
+            balloon.style.height = `${sizeHeight}px`;
+            balloon.style.backgroundColor = randomColor;
+            balloon.style.borderRadius = '50% 50% 50% 50% / 40% 40% 60% 60%';
+            balloon.style.left = `${Math.random() * 90}%`;
+            balloon.style.bottom = `-150px`;
+            balloon.style.opacity = '0.75';
+            balloon.style.boxShadow = 'inset -4px -4px 12px rgba(0,0,0,0.12), 4px 8px 15px rgba(0,0,0,0.06)';
+            
+            // Balloon bottom triangle
+            const triangle = document.createElement('div');
+            triangle.style.position = 'absolute';
+            triangle.style.bottom = '-4px';
+            triangle.style.left = '50%';
+            triangle.style.transform = 'translateX(-50%)';
+            triangle.style.borderLeft = '4px solid transparent';
+            triangle.style.borderRight = '4px solid transparent';
+            triangle.style.borderBottom = `6px solid ${randomColor}`;
+            balloon.appendChild(triangle);
+
+            // Balloon string
+            const string = document.createElement('div');
+            string.style.position = 'absolute';
+            string.style.bottom = '-24px';
+            string.style.left = '50%';
+            string.style.width = '1px';
+            string.style.height = '24px';
+            string.style.backgroundColor = 'rgba(0,0,0,0.1)';
+            balloon.appendChild(string);
+
+            // Turn into interactive click/pop element
+            balloon.style.cursor = 'pointer';
+            balloon.style.zIndex = '5';
+            balloon.style.pointerEvents = 'auto';
+            balloon.innerHTML += `<div style="position:absolute; top:40%; left:50%; transform:translate(-50%, -50%); color:white; font-size:10px; font-weight:bold; font-family:sans-serif; text-shadow:1px 1px 2px rgba(0,0,0,0.2);">POP!</div>`;
+            
+            balloon.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const rect = balloon.getBoundingClientRect();
+                // Play sound effect
+                audioSynth.playSparkleChime();
+                // Emit confetti/sparkles
+                createExplosion(rect.left + rect.width/2, rect.top + rect.height/2, 25);
+                // Remove balloon element immediately
+                balloon.remove();
+                // Scroll to story section
+                scrollToStory();
+            });
+
+            // Floating movement animation
+            const duration = Math.random() * 12 + 10;
+            const horizontalOscillation = Math.random() * 100 - 50;
+            
+            balloon.animate([
+                { transform: `translateY(0) translateX(0) rotate(0deg)` },
+                { transform: `translateY(-${window.innerHeight + 250}px) translateX(${horizontalOscillation}px) rotate(${Math.random() * 10 - 5}deg)` }
+            ], {
+                duration: duration * 1000,
+                easing: 'linear'
+            });
+
+            container.appendChild(balloon);
+
+            // Cleanup balloon element after animation finishes
+            setTimeout(() => {
+                balloon.remove();
+            }, duration * 1000);
+        }
+
+        // Periodically spawn ambient balloons in background
+        setInterval(createAmbientBalloon, 2200);
+        // Spawn an initial batch of balloons
+        for(let i=0; i < 8; i++) {
+            setTimeout(createAmbientBalloon, i * 600);
+        }
+
+
+        // --- SCROLL INTERSECTION REVEAL ENGINE ---
+        // Reveals timeline items gracefully as user scrolls
+        const scrollRevealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Sparkle burst from the timeline node decoration
+                    const node = entry.target.querySelector('.story-node');
+                    if (node) {
+                        const rect = node.getBoundingClientRect();
+                        createExplosion(rect.left + window.scrollX + 12, rect.top + window.scrollY + 12, 8);
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const timelineObserver = new IntersectionObserver(scrollRevealCallback, {
+            root: null,
+            threshold: 0.15, // Trigger when 15% of item is in viewport
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.story-item').forEach(item => {
+            timelineObserver.observe(item);
+        });
+
+        // --- BUTTON ACTIONS ---
+        function scrollToStory() {
+            // Auto start audio when user explicitly takes action (satisfies browser gesture policies)
+            if (!audioSynth.isPlaying) {
+                toggleAudio();
+            }
+            document.getElementById('story-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        // --- FLIP CARD LOGIC ---
+        function flipCard() {
+            const card = document.getElementById('birthday-card');
+            card.classList.toggle('flipped');
+
+            // Burst hearts when opened
+            const rect = card.getBoundingClientRect();
+            createExplosion(rect.left + rect.width/2, rect.top + rect.height/2, 40);
+            audioSynth.playSparkleChime();
+        }
+
+
+        // --- WISH MAKER MECHANIC ---
+        function sendWish(event) {
+            event.preventDefault();
+            const input = document.getElementById('wish-input');
+            const wishValue = input.value.trim();
+
+            if (wishValue === "") {
+                input.style.border = "2px solid #ff4d4d";
+                setTimeout(() => input.style.border = "2px solid var(--color-accent)", 1500);
+                return;
+            }
+
+            // Create grand physical explosion from the button
+            const btn = event.target;
+            const rect = btn.getBoundingClientRect();
+            createExplosion(rect.left + rect.width/2, rect.top, 50);
+            audioSynth.playSparkleChime();
+
+            // Transform user input into a visual ascending sparkle/star
+            const flyingWish = document.createElement('div');
+            flyingWish.innerText = "✨ " + wishValue;
+            flyingWish.style.position = 'fixed';
+            flyingWish.style.left = `${rect.left + 20}px`;
+            flyingWish.style.top = `${rect.top}px`;
+            flyingWish.style.padding = "10px 20px";
+            flyingWish.style.background = "linear-gradient(135deg, #fff9e6 0%, #fff 100%)";
+            flyingWish.style.border = "1px solid #ffd700";
+            flyingWish.style.borderRadius = "50px";
+            flyingWish.style.boxShadow = "0 8px 25px rgba(255,215,0,0.25)";
+            flyingWish.style.color = "var(--color-text-dark)";
+            flyingWish.style.fontSize = "0.95rem";
+            flyingWish.style.fontWeight = "bold";
+            flyingWish.style.zIndex = "1000";
+            flyingWish.style.pointerEvents = 'none';
+            document.body.appendChild(flyingWish);
+
+            // Lift wish text upwards and dissolve it
+            flyingWish.animate([
+                { transform: 'translateY(0) scale(1)', opacity: 1 },
+                { transform: `translateY(-${window.innerHeight * 0.7}px) translateX(${Math.random() * 200 - 100}px) scale(0.6)`, opacity: 0 }
+            ], {
+                duration: 4000,
+                easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+            });
+
+            // Clean up and reset field
+            setTimeout(() => {
+                flyingWish.remove();
+            }, 4000);
+
+            input.value = "";
+            
+            // Present friendly success dialog overlay without ugly browser alerts
+            const modal = document.createElement('div');
+            modal.style.position = 'fixed';
+            modal.style.top = '50%';
+            modal.style.left = '50%';
+            modal.style.transform = 'translate(-50%, -50%) scale(0.9)';
+            modal.style.background = 'white';
+            modal.style.padding = '30px 40px';
+            modal.style.borderRadius = '20px';
+            modal.style.boxShadow = '0 25px 60px rgba(74, 55, 55, 0.25)';
+            modal.style.zIndex = '2000';
+            modal.style.textAlign = 'center';
+            modal.style.maxWidth = '90%';
+            modal.style.transition = 'all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            modal.style.opacity = '0';
+            modal.innerHTML = `
+                <div style="font-size:3rem; margin-bottom:15px;">🌟</div>
+                <h3 style="font-family:var(--font-display); margin-bottom:10px; color:var(--color-text-dark);">Your Wish is Sent!</h3>
+                <p style="color:var(--color-text-muted); font-size:0.95rem; margin-bottom:20px;">Your beautiful wish has been carried up into the digital skies. May it shine bright and find its way to coming true!</p>
+                <button onclick="this.parentElement.remove()" style="background:var(--color-primary); color:white; border:none; padding:10px 24px; border-radius:50px; cursor:pointer; font-weight:600; font-size:0.9rem;">Close</button>
+            `;
+            document.body.appendChild(modal);
+            setTimeout(() => {
+                modal.style.transform = 'translate(-50%, -50%) scale(1)';
+                modal.style.opacity = '1';
+            }, 10);
+        }
+    </script>
+</body>
+</html>
